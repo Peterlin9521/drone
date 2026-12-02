@@ -172,7 +172,7 @@ def main():
             P = lambda n, d: self.declare_parameter(n, d).value
             self.live, self.alt = P('live', False), P('alt', 2.0)
             d, dmin, vmax = P('dist', 4.0), P('dist_min', 2.5), P('vmax', 2.0)
-            mpc = FollowMPC(vmax=vmax, r_du=P('r_du', 6.0))
+            mpc = FollowMPC(vmax=vmax, r_du=P('r_du', 6.0), polish=P('polish', False), eps=P('eps', 1e-3))
             self.f = Follower(mpc, d, dmin, P('angle', 90.0), P('kf_q', 1.5), P('kf_r', 0.55), P('gate', 2.5),
                               P('tilt_gate', 15.0), P('lost_t', 0.7), P('search_rate', 0.5), P('k_yaw', 1.5),
                               P('yaw_max', 1.0), P('w_ref', 0.8), P('amax', 1.5), vmax)

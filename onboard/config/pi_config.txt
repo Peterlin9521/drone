@@ -14,9 +14,12 @@ MavlinkDialect=auto
 
 [UartEndpoint fc]
 Device = /dev/ttyS2
-Baud = 57600
+Baud = 500000
+# FC side: SERIAL2_BAUD = 500 (USART3, pads TX3/RX3). Changed from 57600 on 2026-12-03.
+# The A733 UART clock is 24 MHz, so only 24e6/16/n is exact: 1500000, 750000, 500000,
+# (115200 at 0.16% error). 921600 comes out as 750000 (-19%) and does NOT work.
 # If your FC's baud is uncertain, mavlink-router can probe a list instead:
-# Baud = 57600,115200,921600
+# Baud = 500000,57600
 
 # --- Optional: stream to a ground station over the network -------------------
 # [UdpEndpoint gcs]

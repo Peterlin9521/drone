@@ -1,5 +1,5 @@
 import os, sys, time, select, termios, subprocess
-dev, baud = "/dev/ttyS2", termios.B57600
+dev, baud = "/dev/ttyS2", termios.B500000
 sh = lambda a: subprocess.run(["sudo", "systemctl", a, "mavlink-router"])
 sh("stop")
 try:

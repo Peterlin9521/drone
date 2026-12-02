@@ -7,7 +7,7 @@ Derived from land_ardupilot_landmode.py, corrected for this aircraft
 
     python3 land_now.py                 # default: tcp:127.0.0.1:5678
     python3 land_now.py --status        # read-only, changes nothing
-    python3 land_now.py --device /dev/ttyS2 --baud 57600   # direct serial
+    python3 land_now.py --device /dev/ttyS2 --baud 500000  # direct serial
 
 Why the default is TCP, not a serial device
 -------------------------------------------
@@ -35,7 +35,7 @@ except ImportError:
     sys.exit("pymavlink is not installed.  python3 -m pip install pymavlink")
 
 DEFAULT_DEVICE = "tcp:127.0.0.1:5678"
-DEFAULT_BAUD = 57600          # only used for a direct serial connection
+DEFAULT_BAUD = 500000         # only used for a direct serial connection
 
 ACK = {0: "ACCEPTED", 1: "TEMPORARILY_REJECTED", 2: "DENIED",
        3: "UNSUPPORTED", 4: "FAILED", 5: "IN_PROGRESS"}

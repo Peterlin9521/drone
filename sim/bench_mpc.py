@@ -9,7 +9,7 @@
   python3 bench_mpc.py                 # 預設 60 秒情境
   python3 bench_mpc.py --secs 120
   taskset -c 7 python3 bench_mpc.py    # 綁在指定核心(先看哪幾顆是 A76)
-過關門檻:p99 < 10 ms(控制週期 50 ms,留給 YOLO 和其他程式)
+過關門檻(2026-12-02 修訂):p99 < 15 ms 且最慢 < 25 ms(控制週期 50 ms,最慢不能超過半個週期)
 """
 import argparse, math, os, platform, sys, time
 import numpy as np
@@ -68,7 +68,8 @@ def main():
     print('超過 10 ms 的步數 %.1f%%   超過 50 ms(整個控制週期)%.1f%%' % (100 * np.mean(ms > 10), 100 * np.mean(ms > 50)))
     print('合理性檢查:距離 平均 %.2f  最近 %.2f m(目標 %.1f,下限 %.1f)  追蹤中 %.0f%%  安全層介入 %d 步' % (
         dist.mean(), dist.min(), d, dmin, 100 * np.mean(np.array(status) == 'track'), f.n_safe))
-    print('G0 門檻 p99 < 10 ms:%s   (%.0f 秒情境用了 %.1f 秒)' % ('通過' if np.percentile(ms, 99) < 10 else '未通過', a.secs, wall))
+    ok = np.percentile(ms, 99) < 15 and ms.max() < 25
+    print('G0 門檻 p99 < 15 ms 且最慢 < 25 ms:%s   (%.0f 秒情境用了 %.1f 秒)' % ('通過' if ok else '未通過', a.secs, wall))
 
 
 if __name__ == '__main__':

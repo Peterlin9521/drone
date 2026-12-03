@@ -3,3 +3,8 @@
 secrets*
 __pycache__/
 *.pyc
+
+# camera calibration working files (images and raw output stay on the Pi; the result goes to onboard/config/)
+onboard/calib/calib_imgs*/
+onboard/calib/*.json
+onboard/calib/chessboard_*.png

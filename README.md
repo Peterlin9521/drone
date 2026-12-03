@@ -45,6 +45,7 @@ https://github.com/user-attachments/assets/b9b99de0-3bd2-470d-8b97-984f997ece33
 | [`onboard/`](onboard) | Code running on the Orange Pi: CPU (ONNX Runtime) and NPU detection, follow-me, phone-triggered landing, LLM-in-the-loop agent, MAVLink utilities |
 | [`sim/`](sim) | ROS 2 Jazzy + ArduPilot SITL + Gazebo: tracking experiments, MPC follow controller, camera-based target localisation |
 | [`flight-controller/`](flight-controller) | ArduPilot parameter dump and build notes |
+| [`docs/`](docs) | Write-ups, e.g. [taking the MPC follow-me from simulation to the real drone](docs/mpc_followme.md) |
 | [`drivers/ov9281_mipi/`](drivers/ov9281_mipi) | Porting an OV9281 global-shutter camera driver into the A733's VIN framework (for stereo VIO) |
 
 ## Highlights
@@ -66,6 +67,12 @@ mean 3.05 m to a 3 m target, minimum 2.84 m, ~2.8 ms per solve. The loop is now 
 camera instead of ground truth (camera-based target localisation, adaptive Kalman filter, CBF safety
 layer), following both a line and a rectangle path at 4 m in the side position.
 
+**From simulation to the drone.** Took the MPC follow controller onto the Orange Pi in gated steps
+([write-up](docs/mpc_followme.md)). Cut the per-step time on an A55 core from 17.5 ms to 3.3 ms
+(set OSQP up once, update and warm-start), flew the SITL vehicle from the Pi over MAVLink and traced
+close approaches at inside corners to a design margin rather than network delay, moved the FC link to
+500000 baud (the A733 UART cannot make 921600), and calibrated the camera (0.12 px RMS) and its mount.
+
 **LLM in the loop, checked in code.** An agent reads live battery voltage over MAVLink and asks an
 LLM to answer LAND or HOLD; the reply is parsed and validated in Python before any LAND command is
 sent.
@@ -80,5 +87,5 @@ Allwinner's VIN camera framework to run two global-shutter cameras as a stereo p
 - [x] MPC follow-me in simulation (ground-truth target)
 - [x] Camera-based target localisation closing the loop in simulation
 - [ ] OV9281 stereo cameras on the A733 (driver port in progress)
-- [ ] MPC follow-me on the real drone
+- [ ] MPC follow-me on the real drone (bench stage G0 done, see [docs/mpc_followme.md](docs/mpc_followme.md))
 - [ ] VIO/SLAM
